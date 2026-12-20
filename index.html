@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Reel Creator Toolkit</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#101827;color:#fff;
+}
+.container{max-width:650px;margin:auto}
+h1{color:#60a5fa;text-align:center}
+.subtitle{text-align:center;color:#aab7ca}
+.card{
+ background:#1e293b;padding:18px;
+ border-radius:14px;margin-top:20px;
+}
+label{display:block;margin:14px 0 7px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #475569;
+ border-radius:8px;background:#0f172a;
+ color:white;font-size:16px;
+}
+button{
+ border:0;border-radius:8px;padding:12px 16px;
+ background:#2563eb;color:white;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ margin-top:15px;
+}
+.output{
+ white-space:pre-wrap;line-height:1.6;
+ background:#0f172a;padding:14px;
+ border-radius:8px;margin-top:12px;
+ overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#94a3b8;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 AI Reel Creator Toolkit</h1>
+<p class="subtitle">Create your AI Reel ideas and prompts easily.</p>
+
+<div class="card">
+<h2>✨ Create Your Reel</h2>
+
+<label>Enter Your Story Idea</label>
+<textarea id="idea" rows="3" placeholder="Example: A mysterious forest adventure"></textarea>
+
+<label>Video Category</label>
+<select id="category">
+<option>Adventure</option>
+<option>Horror</option>
+<option>Fantasy</option>
+<option>Action</option>
+<option>Motivational</option>
+<option>Science Fiction</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>50 Seconds</option>
+<option>60 Seconds</option>
+</select>
+
+<label>Dialogue Language</label>
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+<option>Gujarati</option>
+</select>
+
+<button onclick="generate()">Generate Reel Plan</button>
+<button onclick="clearAll()" style="background:#475569">Clear</button>
+</div>
+
+<div class="card" id="result" style="display:none">
+<h2>📋 Your Reel Plan</h2>
+<div class="output" id="output"></div>
+<button onclick="copyResult()">Copy All</button>
+</div>
+
+<footer>AI Reel Creator Toolkit • Open Source Project</footer>
+</div>
+
+<script>
+function generate(){
+ const idea=document.getElementById("idea").value.trim();
+ const category=document.getElementById("category").value;
+ const duration=document.getElementById("duration").value;
+ const language=document.getElementById("language").value;
+
+ if(!idea){
+  alert("Please enter your story idea!");
+  return;
+ }
+
+ const seconds=parseInt(duration);
+ const scenes=Math.ceil(seconds/8);
+ let plan=`AI REEL CREATOR TOOLKIT\n\n`;
+ plan+=`STORY IDEA: ${idea}\n`;
+ plan+=`CATEGORY: ${category}\n`;
+ plan+=`DURATION: ${duration}\n`;
+ plan+=`LANGUAGE: ${language}\n\n`;
+ plan+=`SCENE PLAN (${scenes} scenes)\n\n`;
+
+ for(let i=1;i<=scenes;i++){
+  plan+=`SCENE ${i}\n`;
+  plan+=`Duration: Approximately 8 seconds\n`;
+  plan+=`Story direction: Develop the idea "${idea}" in the ${category} genre.\n`;
+  plan+=`Image prompt: Create a cinematic, detailed vertical 9:16 scene showing this story moment. Maintain consistent character appearance.\n`;
+  plan+=`Video prompt: Animate the scene with natural movement, cinematic camera motion and realistic lighting.\n`;
+  plan+=`Dialogue (${language}): Write a short, natural dialogue suitable for this scene.\n\n`;
+ }
+
+ plan+=`CAPTION\nDiscover this ${category} story! Watch till the end.\n\n`;
+ plan+=`HASHTAGS\n#AIReels #${category.replace(/\s/g,"")} #AIVideo #Storytelling #Reels`;
+
+ document.getElementById("output").textContent=plan;
+ document.getElementById("result").style.display="block";
+}
+
+function copyResult(){
+ const text=document.getElementById("output").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>alert("Copied successfully!"))
+  .catch(()=>alert("Please select and copy the text manually."));
+ }else{
+  alert("Please select and copy the text manually.");
+ }
+}
+
+function clearAll(){
+ document.getElementById("idea").value="";
+ document.getElementById("result").style.display="none";
+}
+</script>
+</body>
+</html>
